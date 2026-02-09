@@ -1,0 +1,11 @@
+<?php
+include "conexion.php";
+
+$id_etapa = $_POST['id_etapa'];
+$id_candidata = $_POST['id_candidata'];
+
+// Limpiamos la tabla y guardamos nueva config
+$conn->query("DELETE FROM configuracion");
+$conn->query("INSERT INTO configuracion (id_etapa, id_candidata) VALUES ($id_etapa, $id_candidata)");
+
+header("Location: control_admin.php?ok=1");
